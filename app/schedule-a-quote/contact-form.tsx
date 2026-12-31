@@ -381,7 +381,9 @@ export function ContactForm() {
             <span className="text-muted-foreground">▾</span>
           </button>
           {servicesOpen && (
-            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-md border border-input bg-background p-2 shadow-md">
+            // In the page flow, not an overlay: an absolutely-positioned list
+            // covered the fields and submit button below it.
+            <div className="mt-1 rounded-md border border-input bg-background p-2 shadow-md">
               {SERVICE_OPTIONS.map((s) => (
                 <label
                   key={s}
