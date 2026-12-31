@@ -17,9 +17,7 @@ export function CtaSection() {
           Ready to Transform Your Yard?
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-vm-navy/70 md:text-lg">
-          Get a free, no-obligation quote in minutes. We'll help you pick the
-          right product, calculate the amount, and schedule delivery at a time
-          that works for you.
+          Free, no-obligation quotes.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

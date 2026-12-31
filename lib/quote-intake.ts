@@ -8,6 +8,8 @@ export const ALL_SERVICE_OPTIONS = [
   "Edging",
   "Weeding",
   "Cleanup",
+  "Lawn Mowing",
+  "Core Aeration & Overseeding",
   "Bush Trimming",
   "Bush Removal",
   "Plant Design & Install",
@@ -19,14 +21,18 @@ export const ALL_SERVICE_OPTIONS = [
 
 /**
  * What the quote-form checklists offer right now (homepage hero form and
- * /schedule-a-quote). Late fall: only work we can actually do before winter.
- * In spring, point this back at ALL_SERVICE_OPTIONS (or a spring subset).
+ * /schedule-a-quote). Spring list; in fall, add the leaf and fall cleanups.
  */
 export const SERVICE_OPTIONS: readonly (typeof ALL_SERVICE_OPTIONS)[number][] = [
-  "Leaf Cleanup",
-  "Fall Cleanup",
+  "Mulching",
+  "Edging",
+  "Weeding",
+  "Cleanup",
+  "Lawn Mowing",
+  "Core Aeration & Overseeding",
   "Bush Trimming",
   "Bush Removal",
+  "Plant Design & Install",
   "Rock Installation",
   "Drainage Project",
 ]
@@ -35,7 +41,6 @@ export const SERVICE_OPTIONS: readonly (typeof ALL_SERVICE_OPTIONS)[number][] = 
 export const TIMING_OPTIONS = [
   "Within Two Weeks",
   "This Month",
-  "Before Winter",
   "Spring 2027",
   "No Preference",
 ] as const

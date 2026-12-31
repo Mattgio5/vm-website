@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "About Us — Locally Owned in Doylestown, PA",
   description:
-    "Varsity Mulching is locally owned and run by college student athletes, serving Bucks & Montgomery County, PA with premium mulching and landscaping.",
+    "Locally owned mulching and landscaping in Bucks & Montgomery County, PA. Experienced crew leads, with local college athletes on our crews.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
 }

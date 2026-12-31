@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { FallHomePage } from "@/components/home/home-page"
+import { LiveHomePage } from "@/components/home/home-page"
 import { SITE_URL, absoluteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -108,9 +108,9 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* Fall version. The spring "classic" homepage is ClassicHomePage in
-          components/home/home-page.tsx (preview: /preview/home/classic). */}
-      <FallHomePage />
+      {/* Other seasons' homepages are kept in components/home/home-page.tsx
+          (previews: /preview/home/classic, /preview/home/a). */}
+      <LiveHomePage />
     </main>
   )
 }

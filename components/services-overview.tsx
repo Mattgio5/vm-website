@@ -69,9 +69,11 @@ export function ServicesOverview({
             <h2 className="font-varsity text-3xl tracking-wide text-vm-navy md:text-4xl lg:text-5xl text-balance uppercase">
               {heading}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-              {intro}
-            </p>
+            {intro && (
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+                {intro}
+              </p>
+            )}
           </div>
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border shadow-lg">
             <div className="absolute inset-x-0 top-0 z-10 h-1.5 bg-vm-gold" />

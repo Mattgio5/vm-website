@@ -13,8 +13,9 @@ export const metadata: Metadata = {
 }
 
 const OPTIONS: { id: HomeOption; label: string }[] = [
+  { id: "live", label: "Live" },
   { id: "classic", label: "Classic" },
-  { id: "a", label: "A · Drift (live)" },
+  { id: "a", label: "A · Drift" },
   { id: "b", label: "B · Pile" },
   { id: "c", label: "C · Blower" },
 ]
