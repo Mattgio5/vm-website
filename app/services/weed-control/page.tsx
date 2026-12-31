@@ -1,15 +1,17 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ServiceDetail } from "@/components/services/service-detail"
+import { ServiceTownLinks } from "@/components/service-areas/service-town-links"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata = {
-  title: "Weed Control in Bucks County, PA",
+export const metadata = pageMetadata({
+  title: "Weed Control in Bucks & Montgomery County, PA",
   description:
     "Pre-emergent treatments, manual removal and landscape fabric for beds across Bucks & Montgomery County, PA. Serving Doylestown and nearby.",
-  alternates: { canonical: "/services/weed-control" },
-  openGraph: { url: "/services/weed-control" },
-}
+  path: "/services/weed-control",
+  image: "/images/service-weed.jpg",
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -74,7 +76,9 @@ export default function WeedControlPage() {
       />
       <Navbar />
       <ServiceDetail
-        title="Professional Weed Control in Doylestown, PA"
+        title="Weed Control in Bucks & Montgomery County, PA"
+        quoteHref="/schedule-a-quote?service=weed-control"
+        breadcrumbLabel="Weed Control"
         tagline="A discipline, not a one-time service"
         image="/images/service-weed.jpg"
         description="Killing weeds at the root and stopping new ones from breaking the surface, so your landscape stays beautiful and your weekends stay free."
@@ -173,6 +177,7 @@ export default function WeedControlPage() {
         </div>
       </section>
 
+      <ServiceTownLinks service="weed-control" />
       <Footer />
     </main>
   )

@@ -17,6 +17,8 @@ import {
   US_STATE_OPTIONS,
   type UtmParams,
 } from "@/lib/quote-intake"
+import { getTownService } from "@/lib/services"
+import { townName } from "@/lib/service-areas/towns"
 
 type Status = "idle" | "submitting" | "success" | "error"
 
@@ -66,6 +68,16 @@ export function ContactForm() {
     utmRef.current = captureAndStoreUtms(window.location.search)
     pageSlugRef.current = window.location.pathname
     landingReferrerRef.current = captureLandingReferrer()
+
+    // Service and town pages link here with ?service=mulching&town=newtown-pa.
+    // Unknown values are ignored, and anything already typed is kept.
+    const params = new URLSearchParams(window.location.search)
+    const wanted: readonly string[] =
+      getTownService(params.get("service") ?? "")?.town.formOptions ?? []
+    const option = wanted.find((o) => (SERVICE_OPTIONS as readonly string[]).includes(o))
+    if (option) setServices((prev) => (prev.length ? prev : [option]))
+    const city = townName(params.get("town") ?? "")
+    if (city) setForm((prev) => (prev.city ? prev : { ...prev, city }))
   }, [])
 
   function update<K extends keyof typeof INITIAL_FORM>(

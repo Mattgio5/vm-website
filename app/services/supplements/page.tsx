@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer"
 import Image from "next/image"
 import Link from "next/link"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -12,13 +13,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Landscaping Add-Ons & Maintenance in Bucks County, PA",
   description:
     "Bush removal, trimming, planting and ongoing landscape maintenance in Bucks & Montgomery County, PA. Serving Doylestown, Newtown and nearby.",
-  alternates: { canonical: "/services/supplements" },
-  openGraph: { url: "/services/supplements" },
-}
+  path: "/services/supplements",
+  image: "/images/service-supplements.jpg",
+})
 
 const addOns = [
   {
@@ -145,7 +146,7 @@ export default function SupplementsPage() {
               Beyond the core
             </p>
             <h1 className="font-varsity mt-2 text-4xl tracking-wide text-white md:text-5xl lg:text-6xl text-balance uppercase">
-              Add-On Services in Doylestown, PA
+              Add-On Services in Bucks &amp; Montgomery County, PA
             </h1>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">
               Beyond our core services, we offer add-ons and follow-up care to keep your landscape looking its best year-round.

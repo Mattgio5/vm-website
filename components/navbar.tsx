@@ -5,44 +5,13 @@ import { ChevronDown, X } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
+import { SERVICES } from "@/lib/services"
 
-const services = [
-  {
-    label: "Mulch Installation",
-    href: "/services/mulch-installation",
-    description: "Premium mulch delivered and professionally installed",
-  },
-  {
-    label: "Flower Bed Edging",
-    href: "/services/edges",
-    description: "Clean, crisp borders for your garden beds",
-  },
-  {
-    label: "Weed Control",
-    href: "/services/weed-control",
-    description: "Keep unwanted growth at bay year-round",
-  },
-  {
-    label: "Bed Cleanup",
-    href: "/services/bed-cleanup",
-    description: "Seasonal refresh for pristine flower beds",
-  },
-  {
-    label: "Fall Cleanup",
-    href: "/services/fall-cleanup",
-    description: "Whole-property leaf removal and haul-away",
-  },
-  {
-    label: "Supplements",
-    href: "/services/supplements",
-    description: "Add-ons and follow-up services",
-  },
-  {
-    label: "Aeration & Overseeding",
-    href: "/services/aeration-overseeding",
-    description: "Relieve compaction, grow a thicker lawn",
-  },
-]
+const services = SERVICES.map((s) => ({
+  label: s.navLabel ?? s.title,
+  href: `/services/${s.slug}`,
+  description: s.navDescription,
+}))
 
 const navLinks = [
   { label: "Packages", href: "/packages" },

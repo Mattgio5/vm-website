@@ -2,14 +2,15 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ServiceDetail } from "@/components/services/service-detail"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata = {
-  title: "Bed Cleanup in Bucks County, PA",
+export const metadata = pageMetadata({
+  title: "Bed Cleanup in Bucks & Montgomery County, PA",
   description:
     "Landscape bed cleanup in Bucks & Montgomery County, PA. Remove debris, dead plants and old mulch to revitalize your beds. Serving Doylestown and nearby.",
-  alternates: { canonical: "/services/bed-cleanup" },
-  openGraph: { url: "/services/bed-cleanup" },
-}
+  path: "/services/bed-cleanup",
+  image: "/images/service-cleanup.webp",
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -74,7 +75,8 @@ export default function BedCleanupPage() {
       />
       <Navbar />
       <ServiceDetail
-        title="Flower & Garden Bed Cleanup in Doylestown, PA"
+        title="Flower & Garden Bed Cleanup in Bucks & Montgomery County, PA"
+        breadcrumbLabel="Bed Cleanup"
         tagline="A clean slate for your beds"
         image="/images/service-cleanup.webp"
         description="Sometimes a yard just needs a reset."
@@ -109,7 +111,7 @@ export default function BedCleanupPage() {
         benefitsOutro="A real cleanup should leave you with nothing left to do. That's the only kind we deliver."
         relatedServices={[
           { slug: "mulch-installation", title: "Mulch Installation" },
-          { slug: "edges", title: "Flower Bed Edging" },
+          { slug: "spring-cleanup", title: "Spring Cleanup" },
           { slug: "fall-cleanup", title: "Fall Cleanup" },
         ]}
       />

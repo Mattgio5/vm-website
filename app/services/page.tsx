@@ -6,24 +6,16 @@ import { ServicesOverview } from "@/components/services/services-overview"
 import { ServicesCta } from "@/components/services/services-cta"
 import { DayInTheLife } from "@/components/services/day-in-the-life"
 import { SITE_URL } from "@/lib/site"
+import { SERVICES } from "@/lib/services"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Landscaping Services in Bucks County, PA",
   description:
     "Mulch installation, edging, weed control and bed cleanup across Bucks & Montgomery County, PA. Doylestown, Newtown, Lansdale and nearby.",
-  alternates: { canonical: "/services" },
-  openGraph: { url: "/services" },
-}
-
-const services = [
-  { slug: "mulch-installation", name: "Mulch Installation" },
-  { slug: "edges", name: "Flower Bed Edging" },
-  { slug: "weed-control", name: "Weed Control" },
-  { slug: "bed-cleanup", name: "Bed Cleanup" },
-  { slug: "fall-cleanup", name: "Fall Cleanup" },
-  { slug: "aeration-overseeding", name: "Core Aeration & Overseeding" },
-  { slug: "supplements", name: "Supplements & Add-ons" },
-]
+  path: "/services",
+  image: "/images/services-hero.webp",
+})
 
 const breadcrumbLd = {
   "@context": "https://schema.org",
@@ -37,10 +29,10 @@ const breadcrumbLd = {
 const itemListLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  itemListElement: services.map((s, i) => ({
+  itemListElement: SERVICES.map((s, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: s.name,
+    name: s.title,
     url: `${SITE_URL}/services/${s.slug}`,
   })),
 }

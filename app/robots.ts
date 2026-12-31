@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        // '/schedule-*' below covers thank-you pages; the quote form itself
+        // should be indexed, and the longer rule wins.
+        allow: ['/', '/schedule-a-quote'],
         disallow: ['/api/', '/schedule/', '/schedule-*'],
       },
     ],

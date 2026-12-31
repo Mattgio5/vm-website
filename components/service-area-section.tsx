@@ -1,4 +1,6 @@
 import Image from "next/image"
+import Link from "next/link"
+import { SERVICE_AREAS, townPath } from "@/lib/service-areas"
 
 export function ServiceAreaSection() {
   return (
@@ -19,6 +21,19 @@ export function ServiceAreaSection() {
             <h2 className="font-varsity text-3xl tracking-wide text-white md:text-4xl text-balance uppercase">
               Proudly Serving Bucks and Montgomery County
             </h2>
+            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 text-left sm:grid-cols-3 md:grid-cols-2">
+              {SERVICE_AREAS.map((town) => (
+                <li key={town.slug}>
+                  <Link
+                    href={townPath(town.slug)}
+                    aria-label={`Landscaping in ${town.name}, PA`}
+                    className="inline-block py-1.5 text-base font-medium text-white/80 underline decoration-vm-gold/50 underline-offset-4 transition-colors hover:text-vm-gold"
+                  >
+                    {town.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Map Image */}

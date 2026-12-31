@@ -1,12 +1,16 @@
 import Link from "next/link"
 import Image from "next/image"
+import { SERVICE_AREAS, townPath } from "@/lib/service-areas"
 
 const footerLinks = {
   Services: [
     { label: "Mulch Installation", href: "/services/mulch-installation" },
     { label: "Flower Bed Edging", href: "/services/edges" },
+    { label: "Spring Cleanup", href: "/services/spring-cleanup" },
     { label: "Weed Control", href: "/services/weed-control" },
+    { label: "Bush Trimming", href: "/services/bush-trimming" },
     { label: "Bed Cleanup", href: "/services/bed-cleanup" },
+    { label: "Fall Cleanup & Leaf Removal", href: "/services/fall-cleanup" },
     { label: "Annual Packages", href: "/packages" },
   ],
   Company: [
@@ -18,7 +22,7 @@ const footerLinks = {
   Contact: [
     { label: "(267) 389-9789", href: "tel:+12673899789" },
     { label: "matthewg@varsitymulching.com", href: "mailto:matthewg@varsitymulching.com" },
-    { label: "Serving Bucks & Montgomery County, PA", href: "/schedule-a-quote" },
+    { label: "Serving Bucks & Montgomery County, PA", href: "/service-areas" },
   ],
 }
 
@@ -69,6 +73,27 @@ export function Footer() {
               </ul>
             </div>
           ))}
+        </div>
+
+        {/* Service towns */}
+        <div className="mt-12 border-t border-white/10 pt-8">
+          <h4 className="mb-4 text-sm font-semibold tracking-wider text-white/80 uppercase">
+            <Link href="/service-areas" className="transition-colors hover:text-vm-blue">
+              Service Areas
+            </Link>
+          </h4>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+            {SERVICE_AREAS.map((town) => (
+              <li key={town.slug}>
+                <Link
+                  href={townPath(town.slug)}
+                  className="text-sm text-white/50 transition-colors hover:text-vm-blue"
+                >
+                  Landscaping in {town.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-8 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
