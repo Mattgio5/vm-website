@@ -7,6 +7,7 @@ const footerLinks = {
     { label: "Flower Bed Edging", href: "/services/edges" },
     { label: "Weed Control", href: "/services/weed-control" },
     { label: "Bed Cleanup", href: "/services/bed-cleanup" },
+    { label: "Annual Packages", href: "/packages" },
   ],
   Company: [
     { label: "About Us", href: "/about" },

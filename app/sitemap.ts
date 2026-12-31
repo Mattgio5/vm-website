@@ -10,6 +10,7 @@ type Entry = {
 const entries: Entry[] = [
   { path: '/', changeFrequency: 'weekly', priority: 1 },
   { path: '/services', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/packages', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/services/mulch-installation', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/services/edges', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/services/weed-control', changeFrequency: 'monthly', priority: 0.8 },

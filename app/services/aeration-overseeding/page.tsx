@@ -6,6 +6,8 @@ import Link from "next/link"
 import { SITE_URL } from "@/lib/site"
 import { AerationFAQ } from "@/components/services/aeration-faq"
 import { aerationFaqs } from "@/lib/aeration-faqs"
+import { AerationQuoteForm } from "@/components/services/aeration-quote-form"
+import { AerationCtaLink } from "@/components/services/aeration-cta-link"
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -18,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: "Core Aeration & Overseeding in Bucks County, PA",
   description:
-    "Core aeration and overseeding in Bucks & Montgomery County. We're no longer taking on aeration customers for the 2026 season and may resume in spring 2027.",
+    "Core aeration and overseeding in Bucks & Montgomery County, PA. Now taking requests for spring 2027. Get a free quote.",
   alternates: { canonical: "/services/aeration-overseeding" },
   openGraph: { url: "/services/aeration-overseeding" },
 }
@@ -92,9 +94,7 @@ export default function AerationOverseedingPage() {
       />
       <Navbar />
 
-      {/* Hero Section — two-column: copy left, season-closed notice right.
-          The 2026 season is over (too cold for seed to establish); the quote
-          form and $269 offer come back if we reopen in spring 2027. */}
+      {/* Hero Section — two-column: copy left, quote form right */}
       <section className="relative w-full overflow-visible">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
@@ -108,7 +108,7 @@ export default function AerationOverseedingPage() {
         </div>
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-8 px-4 pt-28 pb-14 md:grid-cols-2 md:items-center md:gap-10 md:px-12 md:pt-32 md:pb-20 lg:gap-14 lg:px-20">
-          {/* Left: existing hero copy + fall offer */}
+          {/* Left: hero copy */}
           <div>
             <Breadcrumb className="mb-6">
               <BreadcrumbList>
@@ -138,42 +138,14 @@ export default function AerationOverseedingPage() {
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">
               Loosen compacted soil and help thin lawns grow back thicker.
             </p>
-
+            <p className="mt-6 inline-flex rounded-full bg-vm-gold px-5 py-2.5 text-sm font-bold text-vm-navy">
+              Now Taking Spring 2027 Requests
+            </p>
           </div>
 
-          {/* Right: season-closed notice */}
+          {/* Right: embedded quote form */}
           <div className="md:pl-2 lg:pl-6">
-            <div className="rounded-3xl border border-vm-gold/40 bg-vm-navy/85 p-6 shadow-2xl backdrop-blur-sm md:p-8">
-              <p className="text-xs font-bold tracking-[0.15em] text-vm-gold uppercase">
-                2026 Season Closed
-              </p>
-              <h2 className="font-varsity mt-2 text-2xl leading-tight tracking-wide text-white md:text-3xl">
-                No Longer Taking On Customers for the 2026 Season
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/85">
-                It&apos;s now too cold for aeration and overseeding. New grass seed needs warm soil
-                to germinate and enough time to establish before winter, and that window has closed
-                for this year.
-              </p>
-              <p className="mt-3 text-base leading-relaxed text-white/85">
-                We may start back up in spring 2027. Thanks to everyone who trusted us with their
-                lawns this fall!
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/services/fall-cleanup"
-                  className="inline-flex justify-center rounded-full bg-vm-gold px-6 py-3 text-sm font-semibold text-vm-navy transition-all hover:bg-vm-gold/90 hover:shadow-lg"
-                >
-                  See Fall Cleanup
-                </Link>
-                <a
-                  href="tel:+12673899789"
-                  className="inline-flex justify-center rounded-full border-2 border-white/40 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
-                >
-                  (267) 389-9789
-                </a>
-              </div>
-            </div>
+            <AerationQuoteForm />
           </div>
         </div>
       </section>
@@ -281,9 +253,7 @@ export default function AerationOverseedingPage() {
                 before facing the next summer.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                Because this growing window is limited, aeration and overseeding are offered seasonally.
-                Once the soil cools in late fall, seed can no longer establish, which is why our 2026
-                season is now closed.
+                Spring is the next opportunity, and we&apos;re taking spring 2027 requests now.
               </p>
             </div>
 
@@ -301,17 +271,14 @@ export default function AerationOverseedingPage() {
           {/* Right column - sticky sidebar */}
           <div className="lg:sticky lg:top-32 lg:self-start">
             <div className="rounded-2xl border border-vm-blue/30 bg-vm-blue/10 p-6">
-              <h3 className="font-varsity text-xl tracking-wide text-vm-navy uppercase">2026 Season Closed</h3>
+              <h3 className="font-varsity text-xl tracking-wide text-vm-navy uppercase">Get a Free Quote</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                It&apos;s too cold to aerate and overseed. We may start back up in spring 2027.
+                Now taking spring 2027 requests.
               </p>
               <div className="mt-5 flex flex-col gap-3">
-                <Link
-                  href="/services/fall-cleanup"
-                  className="inline-flex justify-center rounded-full bg-vm-navy px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-vm-navy-light"
-                >
-                  See Fall Cleanup
-                </Link>
+                <AerationCtaLink className="inline-flex justify-center rounded-full bg-vm-navy px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-vm-navy-light">
+                  Request a Quote
+                </AerationCtaLink>
                 <a
                   href="tel:+12673899789"
                   className="inline-flex justify-center rounded-full border-2 border-vm-navy px-6 py-3 text-sm font-semibold text-vm-navy transition-all hover:bg-vm-navy hover:text-white"
@@ -356,25 +323,12 @@ export default function AerationOverseedingPage() {
         </div>
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="font-varsity text-2xl tracking-wide text-vm-navy md:text-3xl uppercase">
-            Aeration Is Done for 2026
+            Get on the Spring Schedule
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-vm-navy/70">
-            We&apos;re no longer taking on aeration and overseeding customers this season and may start
-            back up in spring 2027. Still need help getting the yard ready for winter?
-          </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              href="/services/fall-cleanup"
-              className="inline-flex rounded-full bg-vm-gold px-7 py-3.5 text-base font-semibold text-vm-navy transition-all hover:bg-vm-gold/90 hover:shadow-lg"
-            >
-              See Fall Cleanup
-            </Link>
-            <Link
-              href="/schedule-a-quote"
-              className="inline-flex rounded-full bg-vm-navy px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-vm-navy-light hover:shadow-lg"
-            >
+            <AerationCtaLink className="inline-flex rounded-full bg-vm-navy px-7 py-3.5 text-base font-semibold text-white transition-all hover:bg-vm-navy-light hover:shadow-lg">
               Get a Quote
-            </Link>
+            </AerationCtaLink>
           </div>
         </div>
       </section>

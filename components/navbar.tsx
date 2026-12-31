@@ -45,6 +45,7 @@ const services = [
 ]
 
 const navLinks = [
+  { label: "Packages", href: "/packages" },
   { label: "About", href: "/about" },
   { label: "Gallery", href: "/gallery" },
   { label: "Careers", href: "/careers" },
@@ -104,7 +105,7 @@ export function Navbar() {
         <div className="rounded-b-2xl border border-t-0 border-white/30 bg-white/70 px-4 py-3 shadow-lg backdrop-blur-xl md:px-6">
           <div className="flex items-center justify-between gap-2 md:gap-3">
             {/* Desktop links */}
-            <div className="hidden items-center gap-6 md:flex">
+            <div className="hidden items-center gap-4 md:flex xl:gap-6">
               {/* Services Dropdown */}
               <div ref={dropdownRef} className="relative">
                 <button
@@ -158,7 +159,11 @@ export function Navbar() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  // Careers and Media would run into the centered logo on
+                  // tablets; the footer still links to both.
                   className={`text-sm font-medium transition-colors hover:text-vm-blue-dark ${
+                    link.href === "/careers" || link.href === "/media" ? "hidden lg:inline" : ""
+                  } ${
                     isActive(link.href) ? "text-vm-blue-dark" : "text-vm-navy"
                   }`}
                 >
@@ -373,7 +378,7 @@ export function Navbar() {
                     </li>
                   )
                 })}
-                <li className="col-span-2">
+                <li>
                   <Link
                     href="/faq"
                     onClick={() => setMobileOpen(false)}
