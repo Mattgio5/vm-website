@@ -1,15 +1,17 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ServiceDetail } from "@/components/services/service-detail"
+import { ServiceTownLinks } from "@/components/service-areas/service-town-links"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata = {
-  title: "Mulch Installation in Bucks County, PA",
+export const metadata = pageMetadata({
+  title: "Mulch Installation in Bucks & Montgomery County, PA",
   description:
     "Premium hardwood, cedar and colored mulch delivered and installed across Bucks & Montgomery County, PA. Serving Doylestown, Newtown, Lansdale and nearby.",
-  alternates: { canonical: "/services/mulch-installation" },
-  openGraph: { url: "/services/mulch-installation" },
-}
+  path: "/services/mulch-installation",
+  image: "/images/service-mulch.webp",
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -74,7 +76,9 @@ export default function MulchInstallationPage() {
       />
       <Navbar />
       <ServiceDetail
-        title="Mulch Installation in Doylestown, PA"
+        title="Mulch Installation in Bucks & Montgomery County, PA"
+        quoteHref="/schedule-a-quote?service=mulching"
+        breadcrumbLabel="Mulch Installation"
         tagline="Premium mulch, professionally installed"
         image="/images/service-mulch.webp"
         description="Fresh mulch does more than look good. It locks in moisture, keeps weeds down, and protects your plants through the seasons."
@@ -167,6 +171,7 @@ export default function MulchInstallationPage() {
         </div>
       </section>
 
+      <ServiceTownLinks service="mulching" />
       <Footer />
     </main>
   )

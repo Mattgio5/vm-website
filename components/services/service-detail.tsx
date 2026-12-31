@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -24,7 +25,16 @@ interface ServiceDetailProps {
   benefitsIntro?: string
   benefitsOutro?: string
   process?: { step: number; title: string; description: string }[]
-  relatedServices: { slug: string; title: string }[]
+  relatedServices: { slug: string; title: string; href?: string }[]
+  relatedHeading?: string
+  imageAlt?: string
+  /** Trail before the current page. Defaults to Home > Services. */
+  breadcrumbs?: { name: string; href: string }[]
+  /** Last breadcrumb, when shorter than the headline. */
+  breadcrumbLabel?: string
+  quoteHref?: string
+  /** Extra sections at the end of the main column. */
+  children?: React.ReactNode
 }
 
 export function ServiceDetail({
@@ -43,6 +53,15 @@ export function ServiceDetail({
   benefitsOutro,
   process = [],
   relatedServices,
+  relatedHeading = "Related Services",
+  imageAlt,
+  breadcrumbs = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+  ],
+  breadcrumbLabel,
+  quoteHref = "/schedule-a-quote",
+  children,
 }: ServiceDetailProps) {
   return (
     <>
@@ -51,7 +70,7 @@ export function ServiceDetail({
         <div className="absolute inset-0 z-0">
           <Image
             src={image}
-            alt={title}
+            alt={imageAlt ?? title}
             fill
             className="object-cover"
             priority
@@ -63,20 +82,18 @@ export function ServiceDetail({
           <div className="mx-auto w-full max-w-7xl">
             <Breadcrumb className="vm-reveal mb-6" style={{ animationDelay: "0ms" }}>
               <BreadcrumbList>
+                {breadcrumbs.map((crumb) => (
+                  <Fragment key={crumb.href}>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink asChild className="text-white/70 hover:text-white">
+                        <Link href={crumb.href}>{crumb.name}</Link>
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator className="text-white/50" />
+                  </Fragment>
+                ))}
                 <BreadcrumbItem>
-                  <BreadcrumbLink asChild className="text-white/70 hover:text-white">
-                    <Link href="/">Home</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-white/50" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild className="text-white/70 hover:text-white">
-                    <Link href="/services">Services</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-white/50" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-white">{title}</BreadcrumbPage>
+                  <BreadcrumbPage className="text-white">{breadcrumbLabel ?? title}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
@@ -136,7 +153,7 @@ export function ServiceDetail({
 
                 <div className="mt-6">
                   <Link
-                    href="/schedule-a-quote"
+                    href={quoteHref}
                     className="inline-flex rounded-full bg-vm-navy px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-vm-navy-light"
                   >
                     Request a Quote
@@ -177,7 +194,7 @@ export function ServiceDetail({
                 )}
                 <div className="mt-6">
                   <Link
-                    href="/schedule-a-quote"
+                    href={quoteHref}
                     className="inline-flex rounded-full bg-vm-navy px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-vm-navy-light"
                   >
                     Request a Quote
@@ -214,7 +231,7 @@ export function ServiceDetail({
                 </div>
                 <div className="mt-6">
                   <Link
-                    href="/schedule-a-quote"
+                    href={quoteHref}
                     className="inline-flex rounded-full bg-vm-navy px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-vm-navy-light"
                   >
                     Request a Quote
@@ -257,6 +274,7 @@ export function ServiceDetail({
               </div>
             )}
 
+            {children}
           </div>
 
           {/* Right column - compact sticky sidebar */}
@@ -274,7 +292,7 @@ export function ServiceDetail({
                 </p>
                 <div className="mt-5 flex flex-col gap-3">
                   <Link
-                    href="/schedule-a-quote"
+                    href={quoteHref}
                     className="inline-flex justify-center rounded-full bg-vm-gold px-6 py-3 text-sm font-bold uppercase tracking-wide text-vm-navy transition-all hover:bg-vm-gold-dark hover:shadow-lg"
                   >
                     Request Quote
@@ -318,12 +336,12 @@ export function ServiceDetail({
             {/* Related Services */}
             <div className="mt-8">
               <div className="h-1 w-10 bg-vm-gold" />
-              <h3 className="font-varsity mt-3 text-lg tracking-wide text-vm-navy uppercase">Related Services</h3>
+              <h3 className="font-varsity mt-3 text-lg tracking-wide text-vm-navy uppercase">{relatedHeading}</h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {relatedServices.map((service) => (
                   <Link
                     key={service.slug}
-                    href={`/services/${service.slug}`}
+                    href={service.href ?? `/services/${service.slug}`}
                     className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-vm-navy transition-colors hover:border-vm-gold/60 hover:bg-vm-gold/10"
                   >
                     {service.title}

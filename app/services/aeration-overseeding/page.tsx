@@ -4,6 +4,8 @@ import { Footer } from "@/components/footer"
 import Image from "next/image"
 import Link from "next/link"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
+import { ServiceTownLinks } from "@/components/service-areas/service-town-links"
 import { AerationFAQ } from "@/components/services/aeration-faq"
 import { aerationFaqs } from "@/lib/aeration-faqs"
 import { AerationQuoteForm } from "@/components/services/aeration-quote-form"
@@ -17,13 +19,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Core Aeration & Overseeding in Bucks County, PA",
   description:
     "Core aeration and overseeding in Bucks & Montgomery County, PA. Now taking requests for spring 2027. Get a free quote.",
-  alternates: { canonical: "/services/aeration-overseeding" },
-  openGraph: { url: "/services/aeration-overseeding" },
-}
+  path: "/services/aeration-overseeding",
+  image: "/images/lawn_image.png",
+})
 
 const benefits = [
   "Relieve soil compaction",
@@ -333,6 +335,7 @@ export default function AerationOverseedingPage() {
         </div>
       </section>
 
+      <ServiceTownLinks service="aeration-overseeding" />
       <Footer />
     </main>
   )

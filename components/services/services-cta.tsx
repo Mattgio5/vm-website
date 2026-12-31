@@ -1,7 +1,13 @@
 import Link from "next/link"
 import { Phone, ArrowRight } from "lucide-react"
 
-export function ServicesCta() {
+export function ServicesCta({
+  heading = "Ready to Transform Your Yard?",
+  quoteHref = "/schedule-a-quote",
+}: {
+  heading?: string
+  quoteHref?: string
+} = {}) {
   return (
     <section className="relative bg-vm-blue/10 px-4 py-20 md:px-12 md:py-24 lg:px-20">
       {/* Varsity stripes - two thick parallel lines */}
@@ -11,7 +17,7 @@ export function ServicesCta() {
       </div>
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="font-varsity text-3xl tracking-wide text-vm-navy md:text-4xl text-balance uppercase">
-          Ready to Transform Your Yard?
+          {heading}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
           Get a free estimate for any of our services. Our team is ready to help you
@@ -19,7 +25,7 @@ export function ServicesCta() {
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
-            href="/schedule-a-quote"
+            href={quoteHref}
             className="inline-flex items-center gap-2 rounded-full bg-vm-navy px-8 py-3.5 text-base font-semibold text-white transition-all hover:bg-vm-navy-light hover:shadow-lg"
           >
             Get a Free Quote

@@ -2,14 +2,15 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ServiceDetail } from "@/components/services/service-detail"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata = {
-  title: "Flower Bed Edging in Doylestown, PA",
+export const metadata = pageMetadata({
+  title: "Flower Bed Edging in Bucks & Montgomery County, PA",
   description:
     "Hand-cut, deep, clean borders for flower and garden beds across Bucks & Montgomery County, PA. Defines beds and keeps mulch in place.",
-  alternates: { canonical: "/services/edges" },
-  openGraph: { url: "/services/edges" },
-}
+  path: "/services/edges",
+  image: "/images/service-edges.webp",
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -74,7 +75,8 @@ export default function EdgesPage() {
       />
       <Navbar />
       <ServiceDetail
-        title="Flower Bed Edging in Doylestown, PA"
+        title="Flower Bed Edging in Bucks & Montgomery County, PA"
+        breadcrumbLabel="Flower Bed Edging"
         tagline="The detail that finishes a yard"
         image="/images/service-edges.webp"
         description="Edging is the detail that separates a good yard from a great one."

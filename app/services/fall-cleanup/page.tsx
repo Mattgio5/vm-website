@@ -1,20 +1,22 @@
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ServiceDetail } from "@/components/services/service-detail"
+import { ServiceTownLinks } from "@/components/service-areas/service-town-links"
 import { SITE_URL } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata = {
-  title: "Fall Cleanup in Bucks County, PA",
+export const metadata = pageMetadata({
+  title: "Fall Cleanup & Leaf Removal in Bucks & Montgomery County, PA",
   description:
     "Leaf removal, stick removal, mulch touch-ups and full haul-away across Bucks & Montgomery County, PA. Set your property up for winter.",
-  alternates: { canonical: "/services/fall-cleanup" },
-  openGraph: { url: "/services/fall-cleanup" },
-}
+  path: "/services/fall-cleanup",
+  image: "/images/service-cleanup.webp",
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "Fall Cleanup",
+  "serviceType": "Fall Cleanup & Leaf Removal",
   "name": "Professional Fall Cleanup",
   "description":
     "Complete property fall cleanup: leaf removal, organic debris removal, mulch touch-ups and full haul-away to prep your property for winter.",
@@ -42,7 +44,7 @@ const breadcrumbJsonLd = {
   "itemListElement": [
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
     { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
-    { "@type": "ListItem", position: 3, name: "Fall Cleanup", item: `${SITE_URL}/services/fall-cleanup` },
+    { "@type": "ListItem", position: 3, name: "Fall Cleanup & Leaf Removal", item: `${SITE_URL}/services/fall-cleanup` },
   ],
 }
 
@@ -53,7 +55,9 @@ export default function FallCleanupPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Navbar />
       <ServiceDetail
-        title="Fall Cleanup in Doylestown, PA"
+        title="Fall Cleanup & Leaf Removal in Bucks & Montgomery County, PA"
+        quoteHref="/schedule-a-quote?service=fall-cleanup-leaf-removal"
+        breadcrumbLabel="Fall Cleanup & Leaf Removal"
         tagline="Set your property up for winter"
         image="/images/service-cleanup.webp"
         description="When the season ends, a proper fall cleanup is what keeps your lawn and beds healthy through the winter."
@@ -144,6 +148,7 @@ export default function FallCleanupPage() {
         </div>
       </section>
 
+      <ServiceTownLinks service="fall-cleanup-leaf-removal" />
       <Footer />
     </main>
   )
